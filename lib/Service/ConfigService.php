@@ -6,6 +6,7 @@ namespace OCA\ShiftsNext\Service;
 
 use InvalidArgumentException;
 use Jawira\CaseConverter\Convert;
+use LogicException;
 use OCA\ShiftsNext\AppInfo\Application;
 use OCA\ShiftsNext\Enum\AppConfigKey;
 use OCA\ShiftsNext\Enum\ExchangeApprovalType;
@@ -32,8 +33,12 @@ use function json_encode;
  * }
  */
 final class ConfigService extends AbstractService {
+	/**
+	 * @param null|string $userId The logged-in user, `null` if there is none,
+	 *                            e.g. in occ commands and background jobs
+	 */
 	public function __construct(
-		private string $userId,
+		private ?string $userId,
 		private IAppConfig $appConfig,
 		private IConfig $config,
 	) {
@@ -182,7 +187,7 @@ final class ConfigService extends AbstractService {
 		}
 		/** @psalm-suppress DeprecatedMethod */
 		$this->config->setUserValue(
-			$this->userId,
+			$this->resolveUserId(),
 			Application::APP_ID,
 			UserConfigKey::DefaultGroupIds->value,
 			$json,
@@ -199,7 +204,7 @@ final class ConfigService extends AbstractService {
 	public function getDefaultGroupIds(): array {
 		/** @psalm-suppress DeprecatedMethod */
 		$value = $this->config->getUserValue(
-			$this->userId,
+			$this->resolveUserId(),
 			Application::APP_ID,
 			UserConfigKey::DefaultGroupIds->value,
 			'[]',
@@ -247,7 +252,7 @@ final class ConfigService extends AbstractService {
 	public function getTimeZone(?string $userId = null): string {
 		/** @psalm-suppress DeprecatedMethod */
 		return $this->config->getUserValue(
-			$userId ?? $this->userId,
+			$this->resolveUserId($userId),
 			'core',
 			'timezone',
 		) ?: 'UTC';
@@ -266,7 +271,7 @@ final class ConfigService extends AbstractService {
 	public function getLanguage(?string $userId = null): string {
 		/** @psalm-suppress DeprecatedMethod */
 		return $this->config->getUserValue(
-			$userId ?? $this->userId,
+			$this->resolveUserId($userId),
 			'core',
 			'lang',
 		) ?: 'en';
@@ -285,9 +290,20 @@ final class ConfigService extends AbstractService {
 	public function getLocale(?string $userId = null): string {
 		/** @psalm-suppress DeprecatedMethod */
 		return $this->config->getUserValue(
-			$userId ?? $this->userId,
+			$this->resolveUserId($userId),
 			'core',
 			'locale',
 		) ?: $this->getLanguage($userId);
+	}
+
+	/**
+	 * Gets `$userId` or, if it is `null`, the logged-in user.
+	 *
+	 * @throws LogicException If `$userId` is `null` and no user is logged in
+	 */
+	private function resolveUserId(?string $userId = null): string {
+		return $userId
+			?? $this->userId
+			?? throw new LogicException('No user is logged in');
 	}
 }
