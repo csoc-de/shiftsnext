@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.12.1] - 2026-12-16
+
+### Fixed
+
+- Calendars from the calendar app can either be deleted directly or indirectly. A calendar is deleted indirectly when the user who owns the calendar is deleted. This app listens to calendar deletion events for some data cleanup. If a user deletion was attempted from a session-less state, e.g. by using the `occ` command, this app would prevent the indirect deletion of the user-associated calendars due to a dependency in a service class which always required a logged-in user. This is now resolved thanks to changes implemented in https://github.com/csoc-de/shiftsnext/pull/38 by https://github.com/Razluhk.
+
+# Changelog
+
 ## [2.12.0] - 2026-11-13
 
 ### Added
