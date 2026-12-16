@@ -57,7 +57,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-03T21:12:20+00:00"
+            "time": "2026-12-03T21:12:20+00:00",
+            "published-time": "2026-12-03T21:32:37+00:00"
         },
         {
             "name": "nextcloud/coding-standard",
@@ -102,7 +103,8 @@
                 "issues": "https://github.com/nextcloud/coding-standard/issues",
                 "source": "https://github.com/nextcloud/coding-standard/tree/v1.5.0"
             },
-            "time": "2026-05-19T18:30:09+00:00"
+            "time": "2026-05-19T18:30:09+00:00",
+            "published-time": "2026-05-20T06:24:52+00:00"
         },
         {
             "name": "php-cs-fixer/shim",
@@ -160,7 +162,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-03T17:54:54+00:00"
+            "time": "2026-12-03T17:54:54+00:00",
+            "published-time": "2026-12-03T17:55:06+00:00"
         }
     ],
     "aliases": [],
@@ -173,5 +176,5 @@
     "platform-overrides": {
         "php": "8.1"
     },
-    "plugin-api-version": "2.9.0"
+    "plugin-api-version": "2.11.0"
 }
