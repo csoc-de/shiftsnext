@@ -22,7 +22,7 @@
     "@nextcloud/axios": "^2.6.0",
     "@nextcloud/dialogs": "^7.6.0",
     "@nextcloud/initial-state": "^3.0.0",
-    "@nextcloud/l10n": "^3.4.1",
+    "@nextcloud/l10n": "^3.5.0",
     "@nextcloud/logger": "^3.0.3",
     "@nextcloud/router": "^3.2.0",
     "@nextcloud/vue": "^9.15.0",
@@ -31,20 +31,20 @@
     "temporal-polyfill": "^1.0.9",
     "vue": "^3.5.47",
     "vue-material-design-icons": "^5.4.0",
-    "vue-router": "^5.6.1"
+    "vue-router": "^5.7.1"
   },
   "devDependencies": {
     "@nextcloud/browserslist-config": "^3.1.2",
-    "@nextcloud/eslint-config": "^9.0.1",
+    "@nextcloud/eslint-config": "^9.1.0",
     "@nextcloud/stylelint-config": "^3.2.2",
     "@nextcloud/vite-config": "^2.5.4",
     "@vue/tsconfig": "^0.9.1",
     "autoprefixer": "^10.7.1",
-    "postcss": "^8.5.34",
+    "postcss": "^8.5.35",
     "tailwindcss": "^3.4.19",
     "typescript": "^6.0.3",
     "vite": "^7.3.8",
-    "vue-tsc": "^3.4.1"
+    "vue-tsc": "^3.4.2"
   },
   "engines": {
     "node": "^24.15.0",
